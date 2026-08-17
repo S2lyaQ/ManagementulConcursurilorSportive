@@ -21,6 +21,7 @@ return [
 
     // Sportiv (si celelalte roluri autentificate, unde are sens)
     'profil'          => ['file' => 'profil.php', 'title' => 'Profilul meu', 'roles' => ['sportiv', 'organizator', 'admin']],
+    'inscrierile-mele'=> ['file' => 'inscrierile_mele.php', 'title' => 'Înscrierile mele', 'roles' => ['sportiv']],
 
     // Organizator (adminul are acces peste tot)
 
