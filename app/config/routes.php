@@ -12,7 +12,12 @@ return [
     'despre'     => ['file' => 'despre.php', 'title' => 'Despre proiect', 'roles' => null,
                      'description' => 'Despre platforma Arena: arhitectură, roluri și funcționalități.'],
 
+    'login'      => ['file' => 'login.php', 'title' => 'Autentificare', 'roles' => null],
+    'register'   => ['file' => 'register.php', 'title' => 'Înregistrare', 'roles' => null],
+    'logout'     => ['file' => 'logout.php', 'title' => 'Ieșire din cont', 'roles' => null],
+
     // Sportiv (si celelalte roluri autentificate, unde are sens)
+    'profil'          => ['file' => 'profil.php', 'title' => 'Profilul meu', 'roles' => ['sportiv', 'organizator', 'admin']],
 
     // Organizator (adminul are acces peste tot)
 
