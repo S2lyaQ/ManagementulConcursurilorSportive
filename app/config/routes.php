@@ -8,7 +8,10 @@ return [
     // Pagini publice
     'home'       => ['file' => 'home.php', 'title' => 'Acasă', 'roles' => null,
                      'description' => 'Arena — platformă de management al concursurilor sportive: calendar competiții, înscrieri online, rezultate și clasamente.'],
-
+    'competitii' => ['file' => 'competitii.php', 'title' => 'Competiții', 'roles' => null,
+                     'description' => 'Calendarul competițiilor sportive: caută după sport, status sau locație și înscrie-te online.'],
+    'competitie' => ['file' => 'competitie.php', 'title' => 'Detalii competiție', 'roles' => null,
+                     'description' => 'Probe, program și clasamente pentru competiție.'],
     'despre'     => ['file' => 'despre.php', 'title' => 'Despre proiect', 'roles' => null,
                      'description' => 'Despre platforma Arena: arhitectură, roluri și funcționalități.'],
 

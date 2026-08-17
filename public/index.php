@@ -10,6 +10,7 @@ require APP_ROOT . '/lib/security.php';
 require APP_ROOT . '/lib/auth.php';
 require APP_ROOT . '/lib/form.php';
 require APP_ROOT . '/lib/view.php';
+require APP_ROOT . '/lib/models.php';
 
 
 session_boot();
