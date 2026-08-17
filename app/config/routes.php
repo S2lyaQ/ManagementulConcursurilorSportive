@@ -30,6 +30,8 @@ return [
     'org-inscrieri'     => ['file' => 'org_inscrieri.php', 'title' => 'Înscrieri și rezultate', 'roles' => ['organizator', 'admin']],
 
     // Admin
+    'admin-utilizatori' => ['file' => 'admin_utilizatori.php', 'title' => 'Utilizatori', 'roles' => ['admin']],
+    'admin-sporturi'    => ['file' => 'admin_sporturi.php', 'title' => 'Sporturi', 'roles' => ['admin']],
 
     // Rapoarte si exporturi (fara layout HTML — trimit fisiere)
 
