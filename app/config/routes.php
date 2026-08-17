@@ -15,6 +15,8 @@ return [
     'despre'     => ['file' => 'despre.php', 'title' => 'Despre proiect', 'roles' => null,
                      'description' => 'Despre platforma Arena: arhitectură, roluri și funcționalități.'],
 
+    'contact'    => ['file' => 'contact.php', 'title' => 'Contact', 'roles' => null,
+                     'description' => 'Contactează echipa Arena printr-un formular securizat.'],
     'login'      => ['file' => 'login.php', 'title' => 'Autentificare', 'roles' => null],
     'register'   => ['file' => 'register.php', 'title' => 'Înregistrare', 'roles' => null],
     'logout'     => ['file' => 'logout.php', 'title' => 'Ieșire din cont', 'roles' => null],
@@ -32,6 +34,7 @@ return [
     // Admin
     'admin-utilizatori' => ['file' => 'admin_utilizatori.php', 'title' => 'Utilizatori', 'roles' => ['admin']],
     'admin-sporturi'    => ['file' => 'admin_sporturi.php', 'title' => 'Sporturi', 'roles' => ['admin']],
+    'admin-mesaje'      => ['file' => 'admin_mesaje.php', 'title' => 'Mesaje contact', 'roles' => ['admin']],
 
     // Rapoarte si exporturi (fara layout HTML — trimit fisiere)
 

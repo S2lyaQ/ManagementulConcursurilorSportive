@@ -27,6 +27,7 @@ if (is_post_action('inscriere')) {
         set_flash('error', 'Proba a atins capacitatea maximă de participanți.');
     } else {
         db_insert('inscrieri', ['proba_id' => $probaId, 'sportiv_id' => current_user()['id']]);
+        trimite_email_inscriere(current_user(), $proba, $competitie);
         set_flash('success', 'Te-ai înscris la proba „' . $proba['nume'] . '”. Vei primi un email când organizatorul aprobă înscrierea.');
     }
     redirect('competitie', ['id' => $id]);

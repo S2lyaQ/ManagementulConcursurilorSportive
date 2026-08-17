@@ -22,6 +22,7 @@ if (is_post_action('schimba_status')) {
         set_flash('error', 'Înscriere sau status invalid.');
     } else {
         db_update('inscrieri', ['status' => $nou], ['id' => $iid]);
+        trimite_email_status_inscriere($inscriere, $nou);
         set_flash('success', 'Înscrierea lui ' . $inscriere['sportiv'] . ' a fost ' . status_label($nou) . '. Sportivul a fost notificat pe email.');
     }
     redirect('org-inscrieri', ['proba_id' => $probaId]);

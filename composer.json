@@ -1,0 +1,6 @@
+{
+    "require": {
+        "phpmailer/phpmailer": "^7.1",
+        "setasign/tfpdf": "^1.33"
+    }
+}

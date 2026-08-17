@@ -11,7 +11,12 @@ require APP_ROOT . '/lib/auth.php';
 require APP_ROOT . '/lib/form.php';
 require APP_ROOT . '/lib/view.php';
 require APP_ROOT . '/lib/models.php';
+require APP_ROOT . '/lib/mail.php';
 
+// Librarii utilitare instalate prin Composer (PHPMailer, FPDF).
+if (file_exists(dirname(__DIR__) . '/vendor/autoload.php')) {
+    require dirname(__DIR__) . '/vendor/autoload.php';
+}
 
 session_boot();
 // Bufferul de iesire permite redirect-uri (header Location) din orice pagina.
