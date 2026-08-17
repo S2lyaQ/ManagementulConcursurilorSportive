@@ -30,6 +30,7 @@ return [
     'org-competitie'    => ['file' => 'org_competitie_edit.php', 'title' => 'Editare competiție', 'roles' => ['organizator', 'admin']],
     'org-probe'         => ['file' => 'org_probe.php', 'title' => 'Probe competiție', 'roles' => ['organizator', 'admin']],
     'org-inscrieri'     => ['file' => 'org_inscrieri.php', 'title' => 'Înscrieri și rezultate', 'roles' => ['organizator', 'admin']],
+    'import'            => ['file' => 'import.php', 'title' => 'Import date', 'roles' => ['organizator', 'admin']],
 
     // Admin
     'admin-utilizatori' => ['file' => 'admin_utilizatori.php', 'title' => 'Utilizatori', 'roles' => ['admin']],
@@ -39,6 +40,7 @@ return [
     // Rapoarte si exporturi (fara layout HTML — trimit fisiere)
     'raport-pdf'  => ['file' => 'raport_pdf.php', 'title' => 'Raport PDF', 'roles' => null, 'raw' => true],
     'diploma-pdf' => ['file' => 'diploma_pdf.php', 'title' => 'Diplomă PDF', 'roles' => ['sportiv', 'organizator', 'admin'], 'raw' => true],
+    'export'      => ['file' => 'export.php', 'title' => 'Export date', 'roles' => ['organizator', 'admin'], 'raw' => true],
 
     // Erori
     '404' => ['file' => '404.php', 'title' => 'Pagină inexistentă', 'roles' => null],
