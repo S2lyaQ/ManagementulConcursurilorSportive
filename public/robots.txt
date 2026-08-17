@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /index.php?page=login
+Disallow: /index.php?page=register
+Sitemap: /sitemap.xml

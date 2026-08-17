@@ -1,0 +1,6 @@
+# URL-uri curate pentru fisierele speciale + protectii de baza.
+RewriteEngine On
+RewriteRule ^sitemap\.xml$ index.php?page=sitemap [L,QSA]
+
+# Nu se listeaza continutul directoarelor.
+Options -Indexes
