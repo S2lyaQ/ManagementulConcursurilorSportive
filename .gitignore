@@ -1,0 +1,4 @@
+vendor/
+app/config/config.local.php
+public/uploads/
+.DS_Store
