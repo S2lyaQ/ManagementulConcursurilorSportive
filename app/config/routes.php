@@ -37,6 +37,8 @@ return [
     'admin-mesaje'      => ['file' => 'admin_mesaje.php', 'title' => 'Mesaje contact', 'roles' => ['admin']],
 
     // Rapoarte si exporturi (fara layout HTML — trimit fisiere)
+    'raport-pdf'  => ['file' => 'raport_pdf.php', 'title' => 'Raport PDF', 'roles' => null, 'raw' => true],
+    'diploma-pdf' => ['file' => 'diploma_pdf.php', 'title' => 'Diplomă PDF', 'roles' => ['sportiv', 'organizator', 'admin'], 'raw' => true],
 
     // Erori
     '404' => ['file' => '404.php', 'title' => 'Pagină inexistentă', 'roles' => null],
