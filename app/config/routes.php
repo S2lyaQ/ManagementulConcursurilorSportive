@@ -24,6 +24,10 @@ return [
     'inscrierile-mele'=> ['file' => 'inscrierile_mele.php', 'title' => 'Înscrierile mele', 'roles' => ['sportiv']],
 
     // Organizator (adminul are acces peste tot)
+    'org-competitii'    => ['file' => 'org_competitii.php', 'title' => 'Competițiile mele', 'roles' => ['organizator', 'admin']],
+    'org-competitie'    => ['file' => 'org_competitie_edit.php', 'title' => 'Editare competiție', 'roles' => ['organizator', 'admin']],
+    'org-probe'         => ['file' => 'org_probe.php', 'title' => 'Probe competiție', 'roles' => ['organizator', 'admin']],
+    'org-inscrieri'     => ['file' => 'org_inscrieri.php', 'title' => 'Înscrieri și rezultate', 'roles' => ['organizator', 'admin']],
 
     // Admin
 
