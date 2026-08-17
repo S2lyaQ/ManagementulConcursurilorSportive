@@ -92,3 +92,17 @@ $GLOBALS['page_title'] = $competitie['nume'];
     <p class="muted">Programul probelor va fi anunțat în curând.</p>
 <?php endif; ?>
 
+<?php // Integrare de informatii externe: prognoza meteo pentru locatia si data competitiei. ?>
+<?php $meteo = meteo_pentru_competitie($competitie); ?>
+<?php if ($meteo): ?>
+    <h2>Prognoza meteo la <?= e($competitie['locatie']) ?></h2>
+    <div class="stat-row">
+        <?php foreach ($meteo as $zi): ?>
+            <div class="stat">
+                <div class="value"><?= e(round($zi['temp_max'])) ?>°</div>
+                <div class="label"><?= e($zi['zi']) ?> · min <?= e(round($zi['temp_min'])) ?>° · <?= e($zi['descriere']) ?></div>
+            </div>
+        <?php endforeach; ?>
+    </div>
+    <p class="muted">Sursa: Open-Meteo, date preluate și interpretate de server (nu embed).</p>
+<?php endif; ?>

@@ -14,7 +14,8 @@ return [
                      'description' => 'Probe, program și clasamente pentru competiție.'],
     'despre'     => ['file' => 'despre.php', 'title' => 'Despre proiect', 'roles' => null,
                      'description' => 'Despre platforma Arena: arhitectură, roluri și funcționalități.'],
-
+    'stiri'      => ['file' => 'stiri.php', 'title' => 'Știri sportive', 'roles' => null,
+                     'description' => 'Știri din sport, agregate și afișate direct în platformă.'],
     'contact'    => ['file' => 'contact.php', 'title' => 'Contact', 'roles' => null,
                      'description' => 'Contactează echipa Arena printr-un formular securizat.'],
     'login'      => ['file' => 'login.php', 'title' => 'Autentificare', 'roles' => null],

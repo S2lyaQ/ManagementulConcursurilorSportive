@@ -12,6 +12,7 @@ require APP_ROOT . '/lib/form.php';
 require APP_ROOT . '/lib/view.php';
 require APP_ROOT . '/lib/models.php';
 require APP_ROOT . '/lib/mail.php';
+require APP_ROOT . '/lib/extern.php';
 
 // Librarii utilitare instalate prin Composer (PHPMailer, FPDF).
 if (file_exists(dirname(__DIR__) . '/vendor/autoload.php')) {
