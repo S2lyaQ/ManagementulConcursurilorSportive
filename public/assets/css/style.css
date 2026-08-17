@@ -1,24 +1,25 @@
-/* Arena — stil global. Design tokens + componente reutilizabile. */
+/* Arena — stil global. Paleta: galben (accent) + gri (neutru). */
 :root {
-    --primary: #2563eb;
-    --primary-dark: #1d4ed8;
-    --primary-deep: #172554;
-    --accent: #f59e0b;
-    --accent-light: #fbbf24;
-    --bg: #f4f6fb;
+    --accent: #eab308;          /* galben principal */
+    --accent-strong: #ca8a04;   /* galben inchis (hover, gradient) */
+    --accent-soft: #fef9c3;     /* galben pal (fundaluri) */
+    --link: #a16207;            /* galben-brun, lizibil pe alb */
+    --ink: #1c1917;             /* gri-negru (text, suprafete inchise) */
+    --ink-soft: #292524;
+    --bg: #f5f5f4;
     --surface: #ffffff;
-    --text: #0f172a;
-    --muted: #64748b;
-    --border: #e5e9f2;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
     --error: #b91c1c;
     --error-bg: #fee2e2;
     --success: #15803d;
     --success-bg: #dcfce7;
     --radius: 14px;
     --radius-sm: 9px;
-    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-    --shadow-md: 0 6px 18px -4px rgba(15, 23, 42, 0.09);
-    --shadow-lg: 0 18px 40px -12px rgba(23, 37, 84, 0.28);
+    --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.05);
+    --shadow-md: 0 6px 18px -4px rgba(28, 25, 23, 0.1);
+    --shadow-lg: 0 18px 40px -12px rgba(28, 25, 23, 0.35);
 }
 
 * { box-sizing: border-box; }
@@ -32,7 +33,7 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 .container { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
-a { color: var(--primary); text-decoration: none; }
+a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 h1 { font-size: 2rem; letter-spacing: -0.02em; }
 h1, h2, h3 { line-height: 1.25; font-weight: 700; }
@@ -41,29 +42,34 @@ h2 { margin-top: 2.2rem; letter-spacing: -0.01em; }
 /* ------------------------------------------------------------- Header --- */
 .site-header {
     position: sticky; top: 0; z-index: 50;
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.88);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
 }
 .header-inner { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; padding: 0.7rem 1.25rem; }
 .logo {
-    font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text);
-    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink);
+    display: inline-flex; align-items: center; gap: 0.5rem;
+}
+/* Marca: patrat galben rotunjit in fata numelui, fara pictograme. */
+.logo::before {
+    content: ''; width: 1.05rem; height: 1.05rem; border-radius: 5px;
+    background: linear-gradient(135deg, #facc15, var(--accent-strong));
+    box-shadow: 0 2px 6px -1px rgba(202, 138, 4, 0.6);
 }
 .logo:hover { text-decoration: none; opacity: 0.85; }
 .main-nav { display: flex; gap: 0.2rem; flex-wrap: wrap; flex: 1; }
 .main-nav a {
-    color: #475569; font-weight: 500; font-size: 0.95rem;
+    color: #57534e; font-weight: 500; font-size: 0.95rem;
     padding: 0.35rem 0.7rem; border-radius: 999px; transition: all 0.15s ease;
 }
-.main-nav a:hover { color: var(--primary-dark); background: #eef2ff; text-decoration: none; }
+.main-nav a:hover { color: var(--ink); background: var(--accent-soft); text-decoration: none; }
 .user-nav { display: flex; align-items: center; gap: 0.7rem; }
-.user-name { color: var(--text); font-weight: 600; font-size: 0.95rem; }
+.user-name { color: var(--ink); font-weight: 600; font-size: 0.95rem; }
 .user-name:hover { text-decoration: none; opacity: 0.8; }
 .badge {
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-    color: #fff; border-radius: 999px; padding: 0.1rem 0.6rem;
+    background: var(--ink); color: #fde047; border-radius: 999px; padding: 0.1rem 0.6rem;
     font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em;
     margin-left: 0.35rem; vertical-align: middle;
 }
@@ -74,14 +80,14 @@ h2 { margin-top: 2.2rem; letter-spacing: -0.01em; }
     border-radius: 999px; padding: 0.6rem 1.35rem; font-weight: 600; font-size: 0.95rem;
     transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
-.btn:hover { text-decoration: none; transform: translateY(-1px); filter: brightness(1.06); }
+.btn:hover { text-decoration: none; transform: translateY(-1px); filter: brightness(1.05); }
 .btn:active { transform: translateY(0); }
 .btn-primary {
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-    color: #fff; box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.55);
+    background: linear-gradient(135deg, #facc15, var(--accent));
+    color: var(--ink); box-shadow: 0 4px 14px -4px rgba(202, 138, 4, 0.55);
 }
-.btn-outline { background: var(--surface); color: var(--primary-dark); border: 1.5px solid #c7d2fe; }
-.btn-outline:hover { border-color: var(--primary); background: #eef2ff; }
+.btn-outline { background: var(--surface); color: var(--ink); border: 1.5px solid #d6d3d1; }
+.btn-outline:hover { border-color: var(--accent-strong); background: var(--accent-soft); }
 .btn-danger { background: #fff1f2; color: var(--error); border: 1.5px solid #fecdd3; }
 .btn-danger:hover { background: var(--error); color: #fff; border-color: var(--error); }
 .btn-small { padding: 0.32rem 0.85rem; font-size: 0.84rem; }
@@ -91,23 +97,26 @@ h2 { margin-top: 2.2rem; letter-spacing: -0.01em; }
 .hero {
     position: relative; overflow: hidden;
     background:
-        radial-gradient(900px 400px at 85% -10%, rgba(96, 165, 250, 0.45), transparent 60%),
-        radial-gradient(600px 300px at -10% 110%, rgba(245, 158, 11, 0.35), transparent 55%),
-        linear-gradient(135deg, #1e3a8a, var(--primary-deep));
-    color: #fff; border-radius: calc(var(--radius) + 6px);
+        radial-gradient(800px 380px at 88% -20%, rgba(234, 179, 8, 0.35), transparent 60%),
+        radial-gradient(500px 280px at -8% 115%, rgba(234, 179, 8, 0.18), transparent 55%),
+        linear-gradient(135deg, var(--ink-soft), var(--ink));
+    color: #fafaf9; border-radius: calc(var(--radius) + 6px);
     padding: 3.4rem 2.6rem; margin: 1.6rem 0 2rem;
     box-shadow: var(--shadow-lg);
 }
+/* Element decorativ abstract: inel galben, fara pictograme. */
 .hero::after {
-    content: '🏆'; position: absolute; right: 4%; bottom: -6%;
-    font-size: 11rem; opacity: 0.12; transform: rotate(-8deg); pointer-events: none;
+    content: ''; position: absolute; right: -70px; bottom: -110px;
+    width: 320px; height: 320px; border-radius: 50%;
+    border: 34px solid rgba(234, 179, 8, 0.22); pointer-events: none;
 }
 .hero h1 { margin: 0 0 0.7rem; font-size: 2.6rem; font-weight: 800; letter-spacing: -0.03em; }
-.hero p { max-width: 46rem; opacity: 0.88; font-size: 1.08rem; margin: 0 0 0.5rem; }
+.hero h1 em { font-style: normal; color: #fde047; }
+.hero p { max-width: 46rem; opacity: 0.85; font-size: 1.08rem; margin: 0 0 0.5rem; }
 .hero .btn {
-    background: linear-gradient(135deg, var(--accent-light), var(--accent));
-    color: #451a03; margin-top: 1.1rem; font-weight: 700;
-    box-shadow: 0 6px 20px -6px rgba(245, 158, 11, 0.7);
+    background: linear-gradient(135deg, #fde047, var(--accent));
+    color: var(--ink); margin-top: 1.1rem; font-weight: 700;
+    box-shadow: 0 6px 20px -6px rgba(234, 179, 8, 0.6);
 }
 
 /* ----------------------------------------------------- Carduri & grile --- */
@@ -118,10 +127,10 @@ h2 { margin-top: 2.2rem; letter-spacing: -0.01em; }
     box-shadow: var(--shadow-sm);
     transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
-.grid .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: #c7d2fe; }
+.grid .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: #fde047; }
 .card h3 { margin: 0 0 0.45rem; font-size: 1.08rem; }
-.card h3 a { color: var(--text); }
-.card h3 a:hover { color: var(--primary-dark); text-decoration: none; }
+.card h3 a { color: var(--ink); }
+.card h3 a:hover { color: var(--accent-strong); text-decoration: none; }
 .card .meta { color: var(--muted); font-size: 0.88rem; margin: 0.3rem 0 0.7rem; }
 
 .stat-row { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 1.4rem 0; }
@@ -132,13 +141,9 @@ h2 { margin-top: 2.2rem; letter-spacing: -0.01em; }
 }
 .stat::before {
     content: ''; position: absolute; inset: 0 0 auto 0; height: 3px;
-    background: linear-gradient(90deg, var(--primary), var(--accent));
+    background: linear-gradient(90deg, #fde047, var(--accent-strong));
 }
-.stat .value {
-    font-size: 2.1rem; font-weight: 800; letter-spacing: -0.03em;
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-}
+.stat .value { font-size: 2.1rem; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
 .stat .label { color: var(--muted); font-size: 0.84rem; font-weight: 500; }
 
 /* -------------------------------------------------------------- Tabele --- */
@@ -149,11 +154,11 @@ h2 { margin-top: 2.2rem; letter-spacing: -0.01em; }
 table { width: 100%; border-collapse: collapse; min-width: 560px; }
 th, td { padding: 0.7rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
 th {
-    background: #f8fafc; font-size: 0.74rem; text-transform: uppercase;
+    background: #fafaf9; font-size: 0.74rem; text-transform: uppercase;
     letter-spacing: 0.07em; color: var(--muted); font-weight: 700;
 }
 tbody tr { transition: background 0.12s ease; }
-tbody tr:hover { background: #f8faff; }
+tbody tr:hover { background: #fefce8; }
 tr:last-child td { border-bottom: none; }
 
 /* ----------------------------------------------------------- Formulare --- */
@@ -161,16 +166,16 @@ tr:last-child td { border-bottom: none; }
     max-width: 560px; background: var(--surface); border: 1px solid var(--border);
     border-radius: var(--radius); padding: 1.6rem; margin: 1.2rem 0; box-shadow: var(--shadow-sm);
 }
-.form-field { display: block; margin-bottom: 1rem; font-weight: 600; font-size: 0.9rem; color: #334155; }
+.form-field { display: block; margin-bottom: 1rem; font-weight: 600; font-size: 0.9rem; color: #44403c; }
 .form-field input, .form-field select, .form-field textarea {
     display: block; width: 100%; margin-top: 0.35rem; padding: 0.62rem 0.85rem;
     border: 1.5px solid var(--border); border-radius: var(--radius-sm);
-    font: inherit; font-weight: 400; background: #fbfcfe; color: var(--text);
+    font: inherit; font-weight: 400; background: #fdfdfc; color: var(--text);
     transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
-    outline: none; border-color: var(--primary); background: #fff;
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    outline: none; border-color: var(--accent); background: #fff;
+    box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.18);
 }
 .filter-bar {
     display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: end;
@@ -191,12 +196,12 @@ tr:last-child td { border-bottom: none; }
 .page-link {
     min-width: 2.2rem; text-align: center; padding: 0.4rem 0.6rem;
     border: 1.5px solid var(--border); border-radius: var(--radius-sm);
-    background: var(--surface); color: var(--text); font-weight: 600; font-size: 0.9rem;
+    background: var(--surface); color: var(--ink); font-weight: 600; font-size: 0.9rem;
     transition: all 0.15s ease;
 }
-.page-link.active { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; border-color: transparent; }
-.page-link:hover { text-decoration: none; border-color: var(--primary); color: var(--primary-dark); }
-.page-link.active:hover { color: #fff; }
+.page-link.active { background: var(--ink); color: #fde047; border-color: var(--ink); }
+.page-link:hover { text-decoration: none; border-color: var(--accent-strong); }
+.page-link.active:hover { color: #fde047; }
 
 /* ----------------------------------------------------------- Statusuri --- */
 .status {
@@ -206,9 +211,9 @@ tr:last-child td { border-bottom: none; }
 }
 .status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .status-deschisa, .status-aprobata { background: var(--success-bg); color: var(--success); }
-.status-in_desfasurare { background: #fef3c7; color: #92400e; }
-.status-incheiata { background: #e2e8f0; color: #475569; }
-.status-draft, .status-in_asteptare { background: #e0e7ff; color: #3730a3; }
+.status-in_desfasurare { background: var(--accent-soft); color: #854d0e; }
+.status-incheiata { background: #e7e5e4; color: #57534e; }
+.status-draft, .status-in_asteptare { background: #f5f5f4; color: #57534e; border: 1px solid #d6d3d1; }
 .status-respinsa { background: var(--error-bg); color: var(--error); }
 
 /* ---------------------------------------------- Grafic cu bare (stats) --- */
@@ -219,18 +224,18 @@ tr:last-child td { border-bottom: none; }
     border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm);
 }
 .bar-chart .bar {
-    flex: 1; background: linear-gradient(180deg, #60a5fa, var(--primary-dark));
+    flex: 1; background: linear-gradient(180deg, #fde047, var(--accent-strong));
     border-radius: 6px 6px 2px 2px; min-height: 4px; position: relative;
     transition: filter 0.15s ease;
 }
-.bar-chart .bar:hover { filter: brightness(1.15); }
+.bar-chart .bar:hover { filter: brightness(1.08); }
 .bar-chart .bar span {
     position: absolute; bottom: -1.6rem; left: 50%; transform: translateX(-50%);
     font-size: 0.68rem; color: var(--muted); white-space: nowrap;
 }
 .bar-chart .bar em {
     position: absolute; top: -1.4rem; left: 50%; transform: translateX(-50%);
-    font-size: 0.72rem; font-style: normal; font-weight: 700; color: var(--primary-dark);
+    font-size: 0.72rem; font-style: normal; font-weight: 700; color: var(--ink);
 }
 
 /* ---------------------------------------------------------- Multimedia --- */
@@ -240,19 +245,18 @@ tr:last-child td { border-bottom: none; }
 }
 
 /* -------------------------------------------------------------- Footer --- */
-.site-footer { margin-top: 3.5rem; background: var(--primary-deep); color: #cbd5e1; }
+.site-footer { margin-top: 3.5rem; background: var(--ink); color: #d6d3d1; }
 .footer-inner {
     display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
     padding: 1.6rem 1.25rem; font-size: 0.9rem;
 }
 .footer-inner nav { display: flex; gap: 1.2rem; }
-.footer-inner a { color: #93c5fd; font-weight: 500; }
+.footer-inner a { color: #fde047; font-weight: 500; }
 .footer-inner a:hover { color: #fff; text-decoration: none; }
 
 @media (max-width: 640px) {
     .hero { padding: 2rem 1.4rem; }
     .hero h1 { font-size: 1.7rem; }
-    .hero::after { font-size: 7rem; }
     .header-inner { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
     h1 { font-size: 1.55rem; }
 }

@@ -13,7 +13,7 @@
 <body>
 <header class="site-header">
     <div class="container header-inner">
-        <a class="logo" href="<?= e(url('home')) ?>">🏆 Arena</a>
+        <a class="logo" href="<?= e(url('home')) ?>">Arena</a>
         <nav class="main-nav">
             <a href="<?= e(url('competitii')) ?>">Competiții</a>
             <a href="<?= e(url('stiri')) ?>">Știri</a>
