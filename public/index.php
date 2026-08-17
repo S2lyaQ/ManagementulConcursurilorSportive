@@ -10,6 +10,7 @@ require APP_ROOT . '/lib/security.php';
 require APP_ROOT . '/lib/auth.php';
 require APP_ROOT . '/lib/form.php';
 require APP_ROOT . '/lib/view.php';
+require APP_ROOT . '/lib/analytics.php';
 require APP_ROOT . '/lib/models.php';
 require APP_ROOT . '/lib/mail.php';
 require APP_ROOT . '/lib/extern.php';
@@ -36,6 +37,10 @@ if (!empty($route['roles'])) {
     require_role(...$route['roles']);
 }
 
+// Statistici site: doar paginile HTML, nu exporturile/rapoartele.
+if (empty($route['raw'])) {
+    log_visit($page);
+}
 
 if (!empty($route['raw'])) {
     // Rapoartele PDF, exporturile si sitemap-ul isi seteaza singure header-ele.

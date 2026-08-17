@@ -37,11 +37,13 @@ return [
     'admin-utilizatori' => ['file' => 'admin_utilizatori.php', 'title' => 'Utilizatori', 'roles' => ['admin']],
     'admin-sporturi'    => ['file' => 'admin_sporturi.php', 'title' => 'Sporturi', 'roles' => ['admin']],
     'admin-mesaje'      => ['file' => 'admin_mesaje.php', 'title' => 'Mesaje contact', 'roles' => ['admin']],
+    'admin-statistici'  => ['file' => 'admin_statistici.php', 'title' => 'Statistici site', 'roles' => ['admin']],
 
     // Rapoarte si exporturi (fara layout HTML — trimit fisiere)
     'raport-pdf'  => ['file' => 'raport_pdf.php', 'title' => 'Raport PDF', 'roles' => null, 'raw' => true],
     'diploma-pdf' => ['file' => 'diploma_pdf.php', 'title' => 'Diplomă PDF', 'roles' => ['sportiv', 'organizator', 'admin'], 'raw' => true],
     'export'      => ['file' => 'export.php', 'title' => 'Export date', 'roles' => ['organizator', 'admin'], 'raw' => true],
+    'sitemap'     => ['file' => 'sitemap.php', 'title' => 'Sitemap', 'roles' => null, 'raw' => true],
 
     // Erori
     '404' => ['file' => '404.php', 'title' => 'Pagină inexistentă', 'roles' => null],
